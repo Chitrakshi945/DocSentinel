@@ -1,12 +1,8 @@
 from fastapi import FastAPI
+from app.config import PROJECT_NAME, VERSION
 
 app = FastAPI(
-    title="DocSentinel API",
-    version="0.1.0"
+    title=PROJECT_NAME,
+    version=VERSION,
 )
 
-@app.get("/")
-def home():
-    return {
-        "message": "Welcome to DocSentinel 🚀"
-    }
