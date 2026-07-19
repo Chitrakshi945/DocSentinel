@@ -1,6 +1,8 @@
 from fastapi import APIRouter
 from app.config import VERSION
 from models.schemas import Message, EchoResponse
+from fastapi import APIRouter, UploadFile, File
+from services.file_service import save_uploaded_file
 
 router=APIRouter()
 
@@ -39,3 +41,6 @@ def search_documents(query: str, limit: int = 5):
         "query": query,
         "limit": limit
     }
+@router.post("/upload")
+async def upload_file(file: UploadFile = File(...)):
+    return await save_uploaded_file(file)

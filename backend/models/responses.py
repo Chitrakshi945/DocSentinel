@@ -7,5 +7,3 @@ class HealthResponse(BaseModel):
 class VersionResponse(BaseModel):
     version: str
 
-class EchoResponse(BaseModel):
-    received: str    
