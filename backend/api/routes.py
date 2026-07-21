@@ -1,8 +1,8 @@
-from fastapi import APIRouter
 from app.config import VERSION
 from models.schemas import Message, EchoResponse
 from fastapi import APIRouter, UploadFile, File
 from services.file_service import save_uploaded_file
+from services.parser_service import extract_text_from_pdf
 
 router=APIRouter()
 
@@ -44,3 +44,14 @@ def search_documents(query: str, limit: int = 5):
 @router.post("/upload")
 async def upload_file(file: UploadFile = File(...)):
     return await save_uploaded_file(file)
+
+@router.post("/extract")
+async def extract_text(file: UploadFile = File(...)):
+    file_path = await save_uploaded_file(file)
+    result = extract_text_from_pdf(file_path)
+
+    return {
+        "filename": file.filename,
+        "pages": result["pages"],
+        "text": result["text"]
+    }
